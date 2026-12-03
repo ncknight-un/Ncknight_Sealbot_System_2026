@@ -1,0 +1,49 @@
+FFT by panel - data_11_19_flow, 30 recordings, translation (mm²/Hz), 65.0 fps, 2 s segments (0.50 Hz bins), tags excluded: [0, 7, 9, 16, 20]
+tag columns: tag_20  (tag_20 = measured against live tag 20)
+recordings per angle: -30: 6, 0: 8, 30: 8, none: 8
+
+1. Peaks: frequencies where a panel's spectrum is >= 3x the baseline (none); strongest first
+  right     -30: none above the threshold
+  right       0: none above the threshold
+  right      30: none above the threshold
+  left      -30: none above the threshold
+  left        0: none above the threshold
+  left       30: none above the threshold
+
+2. Do angles differ more than recordings of the same angle? One-way F per panel (recordings = samples; needs 2+ recordings for some angles).
+   shares / centroid / peak = WHICH frequencies; power = HOW MUCH. eta² = share of the spread explained by the angle. Means per angle in brackets.
+  right:
+    share_0.5-2        F =    7.46  p = 0.000924 eta² = 0.46  <-- differs   [-30:0.0777 0:0.0877 30:0.101 none:0.0717]
+    share_2-5          F =    6.57  p = 0.00188  eta² = 0.43  <-- differs   [-30:0.111 0:0.112 30:0.124 none:0.106]
+    share_5-10         F =    6.18  p = 0.00258  eta² = 0.42  <-- differs   [-30:0.172 0:0.17 30:0.155 none:0.16]
+    share_10-20        F =    9.39  p = 0.000223 eta² = 0.52  <-- differs   [-30:0.315 0:0.316 30:0.296 none:0.315]
+    share_20-32        F =    4.28  p = 0.0139   eta² = 0.33   [-30:0.347 0:0.339 30:0.349 none:0.369]
+    centroid_hz        F =    5.36  p = 0.00523  eta² = 0.38  <-- differs   [-30:15.4 0:15.1 30:15.1 none:15.9]
+    peak_hz            F =    0.51  p = 0.676    eta² = 0.06   [-30:1.17 0:1.06 30:1.19 none:1]
+    power_0.5-2        F =    8.27  p = 0.0005   eta² = 0.49  <-- differs   [-30:0.00147 0:0.00167 30:0.00219 none:0.00147]
+    power_2-5          F =   13.73  p = 1.46e-05 eta² = 0.61  <-- differs   [-30:0.0021 0:0.0021 30:0.00269 none:0.00218]
+    power_5-10         F =    1.79  p = 0.174    eta² = 0.17   [-30:0.00325 0:0.00318 30:0.00335 none:0.00329]
+    power_10-20        F =    6.21  p = 0.00253  eta² = 0.42  <-- differs   [-30:0.00597 0:0.00594 30:0.00641 none:0.00646]
+    power_20-32        F =    7.94  p = 0.00064  eta² = 0.48  <-- differs   [-30:0.00661 0:0.00641 30:0.00755 none:0.00757]
+  left:
+    share_0.5-2        F =    7.34  p = 0.00102  eta² = 0.46  <-- differs   [-30:0.111 0:0.102 30:0.0791 none:0.0782]
+    share_2-5          F =   10.13  p = 0.000134 eta² = 0.54  <-- differs   [-30:0.129 0:0.119 30:0.105 none:0.107]
+    share_5-10         F =    1.24  p = 0.316    eta² = 0.13   [-30:0.166 0:0.168 30:0.162 none:0.16]
+    share_10-20        F =    3.12  p = 0.0433   eta² = 0.26   [-30:0.298 0:0.308 30:0.31 none:0.316]
+    share_20-32        F =   10.60  p = 9.86e-05 eta² = 0.55  <-- differs   [-30:0.322 0:0.332 30:0.369 none:0.363]
+    centroid_hz        F =   12.46  p = 3.07e-05 eta² = 0.59  <-- differs   [-30:14.5 0:14.8 30:15.8 none:15.7]
+    peak_hz            F =    5.55  p = 0.00443  eta² = 0.39  <-- differs   [-30:1.33 0:1 30:1 none:1]
+    power_0.5-2        F =    3.84  p = 0.0213   eta² = 0.31   [-30:0.00229 0:0.00196 30:0.00167 none:0.00164]
+    power_2-5          F =    6.49  p = 0.002    eta² = 0.43  <-- differs   [-30:0.00266 0:0.00227 30:0.00222 none:0.00224]
+    power_5-10         F =    2.61  p = 0.0725   eta² = 0.23   [-30:0.0034 0:0.00321 30:0.00342 none:0.00335]
+    power_10-20        F =    6.16  p = 0.00263  eta² = 0.42  <-- differs   [-30:0.00612 0:0.00589 30:0.00654 none:0.00664]
+    power_20-32        F =   10.78  p = 8.79e-05 eta² = 0.55  <-- differs   [-30:0.00662 0:0.00637 30:0.00778 none:0.00763]
+
+3. Asymmetry, (A - B) / (A + B) band power, mean over recordings (+1 = all on A)
+  right vs left:
+       -30: 0.5-2 Hz -0.21  2-5 Hz -0.12  5-10 Hz -0.02  10-20 Hz -0.01  20-32 Hz -0.00
+         0: 0.5-2 Hz -0.08  2-5 Hz -0.04  5-10 Hz -0.00  10-20 Hz +0.00  20-32 Hz +0.00
+        30: 0.5-2 Hz +0.14  2-5 Hz +0.09  5-10 Hz -0.01  10-20 Hz -0.01  20-32 Hz -0.01
+      none: 0.5-2 Hz -0.06  2-5 Hz -0.01  5-10 Hz -0.01  10-20 Hz -0.01  20-32 Hz -0.00
+
+Saved fft_data_11_19_flow_translation_spectra.png, fft_data_11_19_flow_translation_vs_baseline.png, fft_data_11_19_flow_translation_asymmetry.png, fft_data_11_19_flow_translation_per_recording.csv, fft_data_11_19_flow_translation_report.txt

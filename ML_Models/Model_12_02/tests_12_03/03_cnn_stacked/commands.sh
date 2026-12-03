@@ -1,0 +1,15 @@
+#!/bin/sh
+# run from inside this folder: every command of this test, as it was run
+cd "$(dirname "$0")"
+/home/nolan-knight/bagsync-venv/bin/python ../_code/train_cnn_spec.py --data_dir /home/nolan-knight/Sealbot2.0/ML_Models/Model_12_02/data_flow --test angle --target angle_to_head --balance_classes --drop_tags 0,7,9,10,20,8,16 --seed 1 --out runs/mixed_s1
+/home/nolan-knight/bagsync-venv/bin/python ../_code/train_cnn_spec.py --data_dir /home/nolan-knight/Sealbot2.0/ML_Models/Model_12_02/data_flow --test angle --target angle_to_head --balance_classes --drop_tags 0,7,9,10,20,8,16 --seed 2 --out runs/mixed_s2
+/home/nolan-knight/bagsync-venv/bin/python ../_code/train_cnn_spec.py --data_dir /home/nolan-knight/Sealbot2.0/ML_Models/Model_12_02/data_flow --test angle --target angle_to_head --balance_classes --drop_tags 0,7,9,10,20,8,16 --seed 3 --out runs/mixed_s3
+/home/nolan-knight/bagsync-venv/bin/python ../_code/train_cnn_spec.py --split_file splits/holdout_11_19_2026.json --test angle --target angle_to_head --balance_classes --drop_tags 0,7,9,10,20,8,16 --seed 1 --out runs/holdout_11_19_2026_s1
+/home/nolan-knight/bagsync-venv/bin/python ../_code/train_cnn_spec.py --split_file splits/holdout_11_19_2026.json --test angle --target angle_to_head --balance_classes --drop_tags 0,7,9,10,20,8,16 --seed 2 --out runs/holdout_11_19_2026_s2
+/home/nolan-knight/bagsync-venv/bin/python ../_code/train_cnn_spec.py --split_file splits/holdout_11_19_2026.json --test angle --target angle_to_head --balance_classes --drop_tags 0,7,9,10,20,8,16 --seed 3 --out runs/holdout_11_19_2026_s3
+/home/nolan-knight/bagsync-venv/bin/python ../_code/train_cnn_spec.py --split_file splits/holdout_11_23_2026.json --test angle --target angle_to_head --balance_classes --drop_tags 0,7,9,10,20,8,16 --seed 1 --out runs/holdout_11_23_2026_s1
+/home/nolan-knight/bagsync-venv/bin/python ../_code/train_cnn_spec.py --split_file splits/holdout_11_23_2026.json --test angle --target angle_to_head --balance_classes --drop_tags 0,7,9,10,20,8,16 --seed 2 --out runs/holdout_11_23_2026_s2
+/home/nolan-knight/bagsync-venv/bin/python ../_code/train_cnn_spec.py --split_file splits/holdout_11_23_2026.json --test angle --target angle_to_head --balance_classes --drop_tags 0,7,9,10,20,8,16 --seed 3 --out runs/holdout_11_23_2026_s3
+/home/nolan-knight/bagsync-venv/bin/python ../_code/train_cnn_spec.py --split_file splits/holdout_12_01_2026.json --test angle --target angle_to_head --balance_classes --drop_tags 0,7,9,10,20,8,16 --seed 1 --out runs/holdout_12_01_2026_s1
+/home/nolan-knight/bagsync-venv/bin/python ../_code/train_cnn_spec.py --split_file splits/holdout_12_01_2026.json --test angle --target angle_to_head --balance_classes --drop_tags 0,7,9,10,20,8,16 --seed 2 --out runs/holdout_12_01_2026_s2
+/home/nolan-knight/bagsync-venv/bin/python ../_code/train_cnn_spec.py --split_file splits/holdout_12_01_2026.json --test angle --target angle_to_head --balance_classes --drop_tags 0,7,9,10,20,8,16 --seed 3 --out runs/holdout_12_01_2026_s3

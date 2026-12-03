@@ -1,0 +1,12 @@
+{
+ "status": "ok",
+ "started": "2026-12-03T00:51:30",
+ "seconds": 9381.4,
+ "steps": [
+  {
+   "step": "lstm_sweep_holdout",
+   "returncode": 0,
+   "seconds": 9381.4
+  }
+ ]
+}

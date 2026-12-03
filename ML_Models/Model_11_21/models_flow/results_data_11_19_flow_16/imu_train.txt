@@ -1,0 +1,128 @@
+Test: angle. Heads: angle_to_head
+Split of 30 recordings, seed 0:
+  label               train    val   test
+  angle_to_head -30       4      1      1
+  angle_to_head 0         6      1      1
+  angle_to_head 30        6      1      1
+  angle_to_head none      6      1      1
+  total                  22      4      4
+Split saved to results_data_11_19_flow_16/imu_split.json
+Inputs: 6 columns (0 tag, 6 IMU / extra)
+  angle_to_head classes: -30, 0, 30, none
+Checking the data:
+  train: 0.02% of IMU / extra input cells empty; set to the training mean.
+  train: angle_to_head by recording: -30 x4, 0 x6, 30 x6, none x6
+  val: 0.54% of IMU / extra input cells empty; set to the training mean.
+  val: angle_to_head by recording: -30 x1, 0 x1, 30 x1, none x1
+  test: angle_to_head by recording: -30 x1, 0 x1, 30 x1, none x1
+Segments of 16 frames (0.25 s), no overlap:
+  train  22 recordings ->   2712 segments (197 leftover rows dropped)
+  val     4 recordings ->    552 segments (29 leftover rows dropped)
+  test    4 recordings ->    542 segments (35 leftover rows dropped)
+  angle_to_head training segments: -30 512, 0 742, 30 765, none 693, unlabelled 0
+6 inputs -> 4 class outputs, model=lstm, hidden=128, layers=2, device=cuda
+epoch   1/80  train angle_to_head CE 1.2268 acc 43.5% bal 43.6%  val angle_to_head CE 1.9939 acc 13.0% bal 13.2%  *saved
+epoch   2/80  train angle_to_head CE 1.0572 acc 55.6% bal 55.7%  val angle_to_head CE 2.0145 acc 17.4% bal 18.2%  *saved
+epoch   3/80  train angle_to_head CE 1.0165 acc 57.3% bal 56.9%  val angle_to_head CE 2.1837 acc 21.6% bal 22.0%  *saved
+epoch   4/80  train angle_to_head CE 0.9771 acc 58.2% bal 57.4%  val angle_to_head CE 2.3006 acc 11.2% bal 11.5%
+epoch   5/80  train angle_to_head CE 0.9592 acc 60.2% bal 59.2%  val angle_to_head CE 2.3758 acc 13.6% bal 13.6%
+epoch   6/80  train angle_to_head CE 0.9155 acc 60.9% bal 60.1%  val angle_to_head CE 2.4248 acc 15.0% bal 15.5%
+epoch   7/80  train angle_to_head CE 0.8915 acc 63.3% bal 62.4%  val angle_to_head CE 2.4737 acc 12.0% bal 11.7%
+epoch   8/80  train angle_to_head CE 0.8604 acc 63.6% bal 62.6%  val angle_to_head CE 2.6984 acc 19.6% bal 19.8%
+epoch   9/80  train angle_to_head CE 0.8421 acc 65.2% bal 64.3%  val angle_to_head CE 2.5846 acc 20.1% bal 20.0%
+epoch  10/80  train angle_to_head CE 0.8182 acc 65.4% bal 64.4%  val angle_to_head CE 2.8085 acc 16.1% bal 16.4%
+epoch  11/80  train angle_to_head CE 0.8143 acc 66.0% bal 65.3%  val angle_to_head CE 2.8741 acc 10.5% bal 11.0%
+epoch  12/80  train angle_to_head CE 0.7816 acc 67.9% bal 67.2%  val angle_to_head CE 3.0307 acc 13.9% bal 13.9%
+epoch  13/80  train angle_to_head CE 0.7495 acc 69.0% bal 68.3%  val angle_to_head CE 3.1694 acc 14.9% bal 14.9%
+epoch  14/80  train angle_to_head CE 0.7451 acc 68.3% bal 67.4%  val angle_to_head CE 3.1643 acc 14.9% bal 14.9%
+epoch  15/80  train angle_to_head CE 0.7227 acc 70.6% bal 69.6%  val angle_to_head CE 3.2279 acc 14.7% bal 14.6%
+epoch  16/80  train angle_to_head CE 0.6955 acc 71.5% bal 70.7%  val angle_to_head CE 3.4493 acc 12.5% bal 12.8%
+epoch  17/80  train angle_to_head CE 0.6865 acc 71.3% bal 70.6%  val angle_to_head CE 3.5498 acc 11.6% bal 11.6%
+epoch  18/80  train angle_to_head CE 0.6592 acc 73.0% bal 72.3%  val angle_to_head CE 3.3240 acc 12.0% bal 12.1%
+Stopping early: val hasn't improved for 15 epochs (best: epoch 3)
+
+Final scores of the saved model (epoch 3):
+  train angle_to_head CE 0.9921 acc 56.6% bal 55.1%
+        angle_to_head baseline (always '30'): 28.2%
+  val   angle_to_head CE 2.1837 acc 21.6% bal 22.0%
+        angle_to_head baseline (always '30'): 19.7%
+
+angle_to_head confusion matrix (val) (rows = true, columns = predicted, counted per segment):
+                   -30         0        30      none    recall
+  -30                9        68        37        58      5.2%
+  0                  0        18        26        86     13.8%
+  30                 5        84        18         2     16.5%
+  none               0        12        55        74     52.5%
+  test  angle_to_head CE 2.0293 acc 17.3% bal 16.2%
+        angle_to_head baseline (always '30'): 26.4%
+
+angle_to_head confusion matrix (test) (rows = true, columns = predicted, counted per segment):
+                   -30         0        30      none    recall
+  -30                8        21        49        19      8.2%
+  0                 25        38        81        24     22.6%
+  30                 0         0        41       102     28.7%
+  none              39        13        75         7      5.2%
+
+Per recording (train, only those below 90%; worst first):
+  sub2_0deg_6p6slab_Tagged_0.00-31.00s_tag_imu_to_flow_class.csv
+      angle_to_head: 0   2.4% of 126 segments (else mostly 30), vote -> 30
+  sub2_n30deg_6p6slab_Tagged_6.67-31.99s_tag_imu_to_flow_class.csv
+      angle_to_head: -30   3.9% of 102 segments (else mostly 30), vote -> 30
+  sub5_n30deg_6p6slab_Tagged_6.79-36.45s_tag_imu_to_flow_class.csv
+      angle_to_head: -30   4.2% of 120 segments (else mostly 30), vote -> 30
+  sub8_0deg_6p6slab_Tagged_1.51-34.13s_tag_imu_to_flow_class.csv
+      angle_to_head: 0  38.6% of 132 segments (else mostly -30), vote -> 0
+  sub4_0deg_6p6slab_Tagged_14.54-41.82s_tag_imu_to_flow_class.csv
+      angle_to_head: 0  39.1% of 110 segments (else mostly 30), vote -> 30
+  sub6_nm_6p6slab_Tagged_16.26-35.42s_tag_imu_to_flow_class.csv
+      angle_to_head: none  42.9% of 77 segments (else mostly 30), vote -> none
+  sub5_0deg_6p6slab_Tagged_17.34-40.41s_tag_imu_to_flow_class.csv
+      angle_to_head: 0  46.2% of 93 segments (else mostly 30), vote -> 0
+  sub5_30deg_6p6slab_Tagged_5.21-39.49s_tag_imu_to_flow_class.csv
+      angle_to_head: 30  48.9% of 139 segments (else mostly none), vote -> none
+  sub6_30deg_6p6slab_Tagged_6.81-39.27s_tag_imu_to_flow_class.csv
+      angle_to_head: 30  51.9% of 131 segments (else mostly none), vote -> 30
+  sub7_nm_6p6slab_Tagged_13.41-37.67s_tag_imu_to_flow_class.csv
+      angle_to_head: none  52.0% of 98 segments (else mostly 0), vote -> none
+  sub4_n30deg_6p6slab_Tagged_3.04-36.74s_tag_imu_to_flow_class.csv
+      angle_to_head: -30  54.4% of 136 segments (else mostly 30), vote -> -30
+  sub3_30deg_6p6slab_Tagged_2.26-35.13s_tag_imu_to_flow_class.csv
+      angle_to_head: 30  55.6% of 133 segments (else mostly none), vote -> 30
+  sub4_30deg_6p6slab_Tagged_6.63-47.85s_tag_imu_to_flow_class.csv
+      angle_to_head: 30  58.1% of 167 segments (else mostly none), vote -> 30
+  sub6_n30deg_6p6slab_Tagged_2.26-40.32s_tag_imu_to_flow_class.csv
+      angle_to_head: -30  58.4% of 154 segments (else mostly 0), vote -> -30
+  sub8_30deg_6p6slab_Tagged_22.90-38.22s_tag_imu_to_flow_class.csv
+      angle_to_head: 30  71.0% of 62 segments (else mostly -30), vote -> 30
+  sub3_0deg_6p6slab_Tagged_2.92-41.77s_tag_imu_to_flow_class.csv
+      angle_to_head: 0  71.3% of 157 segments (else mostly 30), vote -> 0
+  sub3_nm_6p6slab_Tagged_2.71-33.64s_tag_imu_to_flow_class.csv
+      angle_to_head: none  75.2% of 125 segments (else mostly 30), vote -> none
+  sub2_30deg_6p6slab_Tagged_8.48-41.30s_tag_imu_to_flow_class.csv
+      angle_to_head: 30  76.7% of 133 segments (else mostly none), vote -> 30
+  sub7_0deg_6p6slab_Tagged_7.92-38.45s_tag_imu_to_flow_class.csv
+      angle_to_head: 0  88.7% of 124 segments (else mostly 30), vote -> 0
+  sub5_nm_6p6slab_Tagged_3.46-35.14s_tag_imu_to_flow_class.csv
+      angle_to_head: none  89.8% of 128 segments (else mostly 30), vote -> none
+
+Per recording (val; worst first):
+  sub1_n30deg_6p6slab_Tagged_0.00-42.53s_tag_imu_to_flow_class.csv
+      angle_to_head: -30   5.2% of 172 segments (else mostly 0), vote -> none
+  sub1_0deg_6p6slab_Tagged_5.24-37.25s_tag_imu_to_flow_class.csv
+      angle_to_head: 0  13.8% of 130 segments (else mostly none), vote -> none
+  sub7_30deg_6p6slab_Tagged_5.46-32.43s_tag_imu_to_flow_class.csv
+      angle_to_head: 30  16.5% of 109 segments (else mostly 0), vote -> 0
+  sub1_nm_6p6slab_Tagged_4.37-39.18s_tag_imu_to_flow_class.csv
+      angle_to_head: none  52.5% of 141 segments (else mostly 30), vote -> none
+
+Per recording (test; worst first):
+  sub8_nm_6p6slab_Tagged_4.23-37.27s_tag_imu_to_flow_class.csv
+      angle_to_head: none   5.2% of 134 segments (else mostly 30), vote -> 30
+  sub3_n30deg_6p6slab_Tagged_7.98-32.03s_tag_imu_to_flow_class.csv
+      angle_to_head: -30   8.2% of 97 segments (else mostly 30), vote -> 30
+  sub6_0deg_6p6slab_Tagged_2.46-43.97s_tag_imu_to_flow_class.csv
+      angle_to_head: 0  22.6% of 168 segments (else mostly 30), vote -> 30
+  sub1_30deg_6p6slab_Tagged_2.74-38.14s_tag_imu_to_flow_class.csv
+      angle_to_head: 30  28.7% of 143 segments (else mostly none), vote -> none
+
+Curve saved to results_data_11_19_flow_16/imu_curve.png

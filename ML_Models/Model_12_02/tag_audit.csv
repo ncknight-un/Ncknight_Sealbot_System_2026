@@ -1,0 +1,20 @@
+tag,absent,problem,share,p_session,p_class,p_cell,verdict,why,already_excluded,cells
+0,0,5,0.049,0.002,0.2089,0.002,DROP,problems line up with session / class,True,"11_19_2026|0deg 1/8, 11_19_2026|30deg 1/8, 11_19_2026|n30deg 3/6"
+1,0,0,0.0,1.0,1.0,1.0,KEEP,no problems,False,
+2,0,0,0.0,1.0,1.0,1.0,KEEP,no problems,False,
+3,0,0,0.0,1.0,1.0,1.0,KEEP,no problems,False,
+4,0,0,0.0,1.0,1.0,1.0,KEEP,no problems,False,
+5,0,0,0.0,1.0,1.0,1.0,KEEP,no problems,False,
+6,0,0,0.0,1.0,1.0,1.0,KEEP,no problems,False,
+7,9,74,0.718,0.0005,0.029,0.0005,DROP,problems line up with session / class,True,"11_19_2026|0deg 7/8, 11_19_2026|30deg 6/8, 11_19_2026|n30deg 4/6, 11_19_2026|nm 6/8, 11_23_2026|0deg 5/8, 11_23_2026|30deg 4/8, 11_23_2026|n30deg 6/9, 12_01_2026|0deg 10/10, 12_01_2026|30deg 10/10, 12_01_2026|n30deg 9/10, 12_01_2026|nm 7/10"
+8,9,36,0.35,0.0005,0.0005,0.0005,DROP,problems line up with session / class,False,"11_23_2026|30deg 8/8, 12_01_2026|0deg 10/10, 12_01_2026|30deg 9/10, 12_01_2026|nm 9/10"
+9,0,16,0.155,0.0005,0.0005,0.0005,DROP,problems line up with session / class,True,"11_19_2026|0deg 8/8, 11_19_2026|nm 8/8"
+10,0,2,0.019,0.1829,0.2384,0.0315,KEEP,a few scattered problems,True,11_23_2026|30deg 2/8
+11,0,0,0.0,1.0,1.0,1.0,KEEP,no problems,False,
+12,0,0,0.0,1.0,1.0,1.0,KEEP,no problems,False,
+13,0,0,0.0,1.0,1.0,1.0,KEEP,no problems,False,
+14,0,0,0.0,1.0,1.0,1.0,KEEP,no problems,False,
+15,0,0,0.0,1.0,1.0,1.0,KEEP,no problems,False,
+16,30,35,0.34,0.0005,0.4223,0.0005,DROP,problems line up with session / class,False,"11_19_2026|n30deg 5/6, 12_01_2026|0deg 10/10, 12_01_2026|30deg 10/10, 12_01_2026|nm 10/10"
+17,0,0,0.0,1.0,1.0,1.0,KEEP,no problems,False,
+18,0,0,0.0,1.0,1.0,1.0,KEEP,no problems,False,
