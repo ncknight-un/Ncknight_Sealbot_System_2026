@@ -1,0 +1,39 @@
+Model: results_data_11_19_flow_4/cmonly_panel.pt  (segments of 4 frames = 0.06 s, no overlap; inputs: tags; angle test)
+
+=== val (4 recordings) ===
+
+  angle_to_head: accuracy 29.3%, balanced 30.5%   (baseline: always '30' = 19.8%, balanced 25.0%)
+                   -30         0        30      none    recall   (rows = true, columns = predicted, per segment)
+  -30              114       226       161       190     16.5%
+  0                 61       197       140       122     37.9%
+  30                44       132       152       110     34.7%
+  none              57       190       132       186     32.9%
+
+  Per recording (worst first):
+    sub1_n30deg_6p6slab_Tagged_0.00-42.53s_tag_imu_to_flow_class
+        angle_to_head: -30  16.5% of 691 segments, vote -> 0
+    sub1_nm_6p6slab_Tagged_4.37-39.18s_tag_imu_to_flow_class
+        angle_to_head: none  32.9% of 565 segments, vote -> none
+    sub7_30deg_6p6slab_Tagged_5.46-32.43s_tag_imu_to_flow_class
+        angle_to_head: 30  34.7% of 438 segments, vote -> 30
+    sub1_0deg_6p6slab_Tagged_5.24-37.25s_tag_imu_to_flow_class
+        angle_to_head: 0  37.9% of 520 segments, vote -> 0
+
+=== test (4 recordings) ===
+
+  angle_to_head: accuracy 32.7%, balanced 31.0%   (baseline: always '30' = 26.4%, balanced 25.0%)
+                   -30         0        30      none    recall   (rows = true, columns = predicted, per segment)
+  -30               60       144        88        98     15.4%
+  0                 57       269       162       186     39.9%
+  30                59       176       217       123     37.7%
+  none              41       186       144       165     30.8%
+
+  Per recording (worst first):
+    sub3_n30deg_6p6slab_Tagged_7.98-32.03s_tag_imu_to_flow_class
+        angle_to_head: -30  15.4% of 390 segments, vote -> 0
+    sub8_nm_6p6slab_Tagged_4.23-37.27s_tag_imu_to_flow_class
+        angle_to_head: none  30.8% of 536 segments, vote -> 0
+    sub1_30deg_6p6slab_Tagged_2.74-38.14s_tag_imu_to_flow_class
+        angle_to_head: 30  37.7% of 575 segments, vote -> 30
+    sub6_0deg_6p6slab_Tagged_2.46-43.97s_tag_imu_to_flow_class
+        angle_to_head: 0  39.9% of 674 segments, vote -> 0

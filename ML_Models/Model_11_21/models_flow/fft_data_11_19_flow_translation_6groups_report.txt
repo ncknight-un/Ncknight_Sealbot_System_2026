@@ -1,0 +1,123 @@
+FFT by panel - data_11_19_flow, 30 recordings, translation (mm²/Hz), 65.0 fps, 2 s segments (0.50 Hz bins), tags excluded: [0, 7, 9, 16, 20]
+tag columns: tag_20  (tag_20 = measured against live tag 20)
+recordings per angle: -30: 6, 0: 8, 30: 8, none: 8
+
+1. Peaks: frequencies where a panel's spectrum is >= 3x the baseline (none); strongest first
+  R1        -30: none above the threshold
+  R1          0: none above the threshold
+  R1         30: none above the threshold
+  R2        -30: none above the threshold
+  R2          0: none above the threshold
+  R2         30: none above the threshold
+  R3        -30: none above the threshold
+  R3          0: none above the threshold
+  R3         30: none above the threshold
+  L1        -30: none above the threshold
+  L1          0: none above the threshold
+  L1         30: none above the threshold
+  L2        -30: none above the threshold
+  L2          0: none above the threshold
+  L2         30: none above the threshold
+  L3        -30: none above the threshold
+  L3          0: none above the threshold
+  L3         30: none above the threshold
+
+2. Do angles differ more than recordings of the same angle? One-way F per panel (recordings = samples; needs 2+ recordings for some angles).
+   shares / centroid / peak = WHICH frequencies; power = HOW MUCH. eta² = share of the spread explained by the angle. Means per angle in brackets.
+  R1:
+    share_0.5-2        F =    2.63  p = 0.0712   eta² = 0.23   [-30:0.0742 0:0.0844 30:0.0833 none:0.0702]
+    share_2-5          F =    1.62  p = 0.209    eta² = 0.16   [-30:0.109 0:0.114 30:0.114 none:0.106]
+    share_5-10         F =    5.40  p = 0.00505  eta² = 0.38  <-- differs   [-30:0.174 0:0.173 30:0.157 none:0.163]
+    share_10-20        F =    2.13  p = 0.121    eta² = 0.20   [-30:0.317 0:0.313 30:0.305 none:0.316]
+    share_20-32        F =    4.00  p = 0.0181   eta² = 0.32   [-30:0.347 0:0.339 30:0.364 none:0.367]
+    centroid_hz        F =    3.72  p = 0.0238   eta² = 0.30   [-30:15.4 0:15.1 30:15.6 none:15.9]
+    peak_hz            F =    0.80  p = 0.504    eta² = 0.08   [-30:1.17 0:1 30:1.25 none:3.37]
+    power_0.5-2        F =    2.51  p = 0.0809   eta² = 0.22   [-30:0.00145 0:0.00162 30:0.00179 none:0.00144]
+    power_2-5          F =    3.78  p = 0.0224   eta² = 0.30   [-30:0.00213 0:0.00217 30:0.00244 none:0.00217]
+    power_5-10         F =    0.46  p = 0.712    eta² = 0.05   [-30:0.00341 0:0.00328 30:0.00337 none:0.00335]
+    power_10-20        F =    5.18  p = 0.00614  eta² = 0.37  <-- differs   [-30:0.00623 0:0.00597 30:0.00655 none:0.00646]
+    power_20-32        F =    6.62  p = 0.0018   eta² = 0.43  <-- differs   [-30:0.00683 0:0.0065 30:0.00782 none:0.00752]
+  R2:
+    share_0.5-2        F =   14.25  p = 1.09e-05 eta² = 0.62  <-- differs   [-30:0.0811 0:0.0938 30:0.125 none:0.0733]
+    share_2-5          F =   14.31  p = 1.06e-05 eta² = 0.62  <-- differs   [-30:0.113 0:0.11 30:0.138 none:0.106]
+    share_5-10         F =    4.44  p = 0.012    eta² = 0.34   [-30:0.168 0:0.166 30:0.151 none:0.157]
+    share_10-20        F =   14.22  p = 1.11e-05 eta² = 0.62  <-- differs   [-30:0.313 0:0.317 30:0.285 none:0.314]
+    share_20-32        F =    7.06  p = 0.00127  eta² = 0.45  <-- differs   [-30:0.349 0:0.34 30:0.33 none:0.372]
+    centroid_hz        F =   13.17  p = 2.01e-05 eta² = 0.60  <-- differs   [-30:15.4 0:15.1 30:14.4 none:15.9]
+    peak_hz            F =    1.01  p = 0.404    eta² = 0.10   [-30:1.08 0:1.06 30:1.5 none:1.31]
+    power_0.5-2        F =   14.43  p = 9.88e-06 eta² = 0.62  <-- differs   [-30:0.00151 0:0.00177 30:0.00277 none:0.0015]
+    power_2-5          F =   22.76  p = 1.92e-07 eta² = 0.72  <-- differs   [-30:0.0021 0:0.00206 30:0.00307 none:0.00218]
+    power_5-10         F =    4.87  p = 0.00805  eta² = 0.36  <-- differs   [-30:0.00311 0:0.00307 30:0.00335 none:0.00322]
+    power_10-20        F =    7.22  p = 0.00111  eta² = 0.45  <-- differs   [-30:0.00581 0:0.00589 30:0.00631 none:0.00643]
+    power_20-32        F =    8.28  p = 0.000496 eta² = 0.49  <-- differs   [-30:0.00649 0:0.00634 30:0.00731 none:0.00762]
+  R3:
+    share_0.5-2        F =    0.72  p = 0.551    eta² = 0.08   [-30:0.0788 0:0.0795 30:0.0815 none:0.0714]
+    share_2-5          F =    0.41  p = 0.745    eta² = 0.05   [-30:0.111 0:0.108 30:0.111 none:0.106]
+    share_5-10         F =    2.86  p = 0.0561   eta² = 0.25   [-30:0.176 0:0.174 30:0.162 none:0.161]
+    share_10-20        F =    2.55  p = 0.0779   eta² = 0.23   [-30:0.312 0:0.323 30:0.305 none:0.317]
+    share_20-32        F =    3.66  p = 0.0252   eta² = 0.30   [-30:0.343 0:0.339 30:0.363 none:0.367]
+    centroid_hz        F =    1.99  p = 0.14     eta² = 0.19   [-30:15.3 0:15.3 30:15.6 none:15.8]
+    peak_hz            F =    0.13  p = 0.938    eta² = 0.02   [-30:1.25 0:1.12 30:1.19 none:1.25]
+    power_0.5-2        F =    0.64  p = 0.597    eta² = 0.07   [-30:0.00143 0:0.00149 30:0.00168 none:0.00147]
+    power_2-5          F =    2.11  p = 0.123    eta² = 0.20   [-30:0.00203 0:0.00199 30:0.00228 none:0.00219]
+    power_5-10         F =    0.37  p = 0.778    eta² = 0.04   [-30:0.00321 0:0.00321 30:0.00332 none:0.00331]
+    power_10-20        F =    2.63  p = 0.0713   eta² = 0.23   [-30:0.00568 0:0.006 30:0.00625 none:0.00653]
+    power_20-32        F =    7.37  p = 0.000991 eta² = 0.46  <-- differs   [-30:0.00628 0:0.00631 30:0.00741 none:0.00757]
+  L1:
+    share_0.5-2        F =    8.70  p = 0.000365 eta² = 0.50  <-- differs   [-30:0.131 0:0.108 30:0.0877 none:0.0878]
+    share_2-5          F =   13.37  p = 1.79e-05 eta² = 0.61  <-- differs   [-30:0.142 0:0.12 30:0.107 none:0.109]
+    share_5-10         F =    1.58  p = 0.219    eta² = 0.15   [-30:0.161 0:0.169 30:0.163 none:0.161]
+    share_10-20        F =    3.62  p = 0.0261   eta² = 0.29   [-30:0.289 0:0.306 30:0.307 none:0.311]
+    share_20-32        F =   14.95  p = 7.44e-06 eta² = 0.63  <-- differs   [-30:0.305 0:0.327 30:0.363 none:0.358]
+    centroid_hz        F =   14.95  p = 7.45e-06 eta² = 0.63  <-- differs   [-30:13.9 0:14.6 30:15.5 none:15.5]
+    peak_hz            F =    4.23  p = 0.0146   eta² = 0.33   [-30:1.42 0:1 30:1 none:1]
+    power_0.5-2        F =    6.07  p = 0.00283  eta² = 0.41  <-- differs   [-30:0.00267 0:0.00197 30:0.00177 none:0.00175]
+    power_2-5          F =   11.11  p = 7.09e-05 eta² = 0.56  <-- differs   [-30:0.00287 0:0.00218 30:0.00216 none:0.00217]
+    power_5-10         F =    2.88  p = 0.0553   eta² = 0.25   [-30:0.00327 0:0.00306 30:0.00329 none:0.00322]
+    power_10-20        F =    4.06  p = 0.0171   eta² = 0.32   [-30:0.00588 0:0.00555 30:0.00617 none:0.0062]
+    power_20-32        F =   13.00  p = 2.23e-05 eta² = 0.60  <-- differs   [-30:0.00621 0:0.00593 30:0.00729 none:0.00714]
+  L2:
+    share_0.5-2        F =    5.82  p = 0.00351  eta² = 0.40  <-- differs   [-30:0.101 0:0.0986 30:0.0731 none:0.0714]
+    share_2-5          F =    8.90  p = 0.000315 eta² = 0.51  <-- differs   [-30:0.126 0:0.117 30:0.102 none:0.105]
+    share_5-10         F =    0.79  p = 0.511    eta² = 0.08   [-30:0.169 0:0.168 30:0.164 none:0.159]
+    share_10-20        F =    3.79  p = 0.0222   eta² = 0.30   [-30:0.3 0:0.312 30:0.314 none:0.32]
+    share_20-32        F =    8.37  p = 0.000466 eta² = 0.49  <-- differs   [-30:0.328 0:0.333 30:0.37 none:0.366]
+    centroid_hz        F =   11.48  p = 5.58e-05 eta² = 0.57  <-- differs   [-30:14.7 0:14.9 30:15.9 none:15.8]
+    peak_hz            F =    0.99  p = 0.414    eta² = 0.10   [-30:1.75 0:3.44 30:1.12 none:1]
+    power_0.5-2        F =    1.89  p = 0.156    eta² = 0.18   [-30:0.00174 0:0.00168 30:0.00135 none:0.00133]
+    power_2-5          F =    2.37  p = 0.0937   eta² = 0.21   [-30:0.00216 0:0.00196 30:0.00187 none:0.00196]
+    power_5-10         F =    1.94  p = 0.148    eta² = 0.18   [-30:0.0029 0:0.00278 30:0.00302 none:0.00297]
+    power_10-20        F =    8.00  p = 0.000609 eta² = 0.48  <-- differs   [-30:0.00516 0:0.00521 30:0.0058 none:0.00595]
+    power_20-32        F =   11.24  p = 6.53e-05 eta² = 0.56  <-- differs   [-30:0.00564 0:0.00559 30:0.00682 none:0.00682]
+  L3:
+    share_0.5-2        F =    5.05  p = 0.00687  eta² = 0.37  <-- differs   [-30:0.0981 0:0.0981 30:0.0757 none:0.0744]
+    share_2-5          F =    4.41  p = 0.0124   eta² = 0.34   [-30:0.118 0:0.119 30:0.106 none:0.106]
+    share_5-10         F =    1.97  p = 0.143    eta² = 0.19   [-30:0.168 0:0.168 30:0.158 none:0.158]
+    share_10-20        F =    1.26  p = 0.308    eta² = 0.13   [-30:0.306 0:0.306 30:0.309 none:0.318]
+    share_20-32        F =    6.71  p = 0.00167  eta² = 0.44  <-- differs   [-30:0.335 0:0.337 30:0.375 none:0.366]
+    centroid_hz        F =    9.07  p = 0.00028  eta² = 0.51  <-- differs   [-30:14.9 0:14.9 30:15.9 none:15.8]
+    peak_hz            F =    1.39  p = 0.269    eta² = 0.14   [-30:1.08 0:1 30:1 none:1]
+    power_0.5-2        F =    2.84  p = 0.0572   eta² = 0.25   [-30:0.00256 0:0.00237 30:0.00202 none:0.00195]
+    power_2-5          F =    1.91  p = 0.153    eta² = 0.18   [-30:0.00307 0:0.00286 30:0.00282 none:0.00278]
+    power_5-10         F =    1.47  p = 0.245    eta² = 0.15   [-30:0.00435 0:0.00407 30:0.00421 none:0.00413]
+    power_10-20        F =    4.38  p = 0.0127   eta² = 0.34   [-30:0.00794 0:0.00742 30:0.0082 none:0.00835]
+    power_20-32        F =    6.75  p = 0.00162  eta² = 0.44  <-- differs   [-30:0.00873 0:0.0082 30:0.00995 none:0.0096]
+
+3. Asymmetry, (A - B) / (A + B) band power, mean over recordings (+1 = all on A)
+  R1 vs L1:
+       -30: 0.5-2 Hz -0.29  2-5 Hz -0.14  5-10 Hz +0.02  10-20 Hz +0.03  20-32 Hz +0.05
+         0: 0.5-2 Hz -0.09  2-5 Hz -0.00  5-10 Hz +0.04  10-20 Hz +0.04  20-32 Hz +0.04
+        30: 0.5-2 Hz +0.01  2-5 Hz +0.06  5-10 Hz +0.01  10-20 Hz +0.03  20-32 Hz +0.04
+      none: 0.5-2 Hz -0.10  2-5 Hz -0.00  5-10 Hz +0.02  10-20 Hz +0.02  20-32 Hz +0.03
+  R2 vs L2:
+       -30: 0.5-2 Hz -0.07  2-5 Hz -0.02  5-10 Hz +0.04  10-20 Hz +0.06  20-32 Hz +0.07
+         0: 0.5-2 Hz +0.03  2-5 Hz +0.03  5-10 Hz +0.05  10-20 Hz +0.06  20-32 Hz +0.06
+        30: 0.5-2 Hz +0.34  2-5 Hz +0.24  5-10 Hz +0.05  10-20 Hz +0.04  20-32 Hz +0.04
+      none: 0.5-2 Hz +0.05  2-5 Hz +0.05  5-10 Hz +0.04  10-20 Hz +0.04  20-32 Hz +0.06
+  R3 vs L3:
+       -30: 0.5-2 Hz -0.27  2-5 Hz -0.20  5-10 Hz -0.15  10-20 Hz -0.17  20-32 Hz -0.16
+         0: 0.5-2 Hz -0.23  2-5 Hz -0.18  5-10 Hz -0.12  10-20 Hz -0.11  20-32 Hz -0.13
+        30: 0.5-2 Hz -0.10  2-5 Hz -0.11  5-10 Hz -0.12  10-20 Hz -0.14  20-32 Hz -0.15
+      none: 0.5-2 Hz -0.15  2-5 Hz -0.12  5-10 Hz -0.11  10-20 Hz -0.12  20-32 Hz -0.12
+
+Saved fft_data_11_19_flow_translation_6groups_spectra.png, fft_data_11_19_flow_translation_6groups_vs_baseline.png, fft_data_11_19_flow_translation_6groups_regions.png, fft_data_11_19_flow_translation_6groups_asymmetry.png, fft_data_11_19_flow_translation_6groups_per_recording.csv, fft_data_11_19_flow_translation_6groups_report.txt

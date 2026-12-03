@@ -1,0 +1,12 @@
+{
+ "status": "ok",
+ "started": "2026-12-02T22:24:21",
+ "seconds": 5.7,
+ "steps": [
+  {
+   "step": "data_check",
+   "returncode": 0,
+   "seconds": 5.7
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+Model: models_turn/lstm_32_d3_wd3_id_1_lr3e4_w130.pt  (window 130 frames = 2.00 s). Scoring each recording from frame 65 (1.00 s) to its end
+
+=== test (13 recordings) ===
+  output                                             RMSE  baseline   skill    corr   verdict
+  derived/turn.turn_rate_avg                       0.0933    0.2024    0.79    0.89   good   (5.3 deg/s)
+  scatter plot saved to models_turn/lstm_32_d3_wd3_id_1_lr3e4_w130_eval/test_scatter.png
+
+  action: accuracy 97.4%, balanced 96.7%   (baseline: always 'straight' = 45.1%, balanced 33.3%)
+                straight     right      left    recall   (rows = true, columns = predicted)
+  straight         14418         0        43     99.7%
+  right                0      9431        68     99.3%
+  left               541       170      7372     91.2%
+
+  diam: accuracy 87.0%, balanced 81.9%   (baseline: always 'straight' = 58.2%, balanced 25.0%)
+                straight     2.5 m       5 m     7.5 m    recall   (rows = true, columns = predicted)
+  straight         14461         0         0         0    100.0%
+  2.5 m                0      1515         0       168     90.0%
+  5 m                  0         0      2839       483     85.5%
+  7.5 m                0        66      2517      2812     52.1%
+
+  Per recording (worst first):
+    sub2_CR_7p5C_10_29_26_Tagged_2.00-45.11s_tag_to_imu_format
+        turn rate true -8.1 / predicted -11.7 deg/s   |   action: right 100.0%   |   diam: 7.5 m  12.6%
+    sub5_CL_5C_10_29_26_Tagged_2.00-26.56s_tag_to_imu_format
+        turn rate true +12.5 / predicted +14.3 deg/s   |   action: left  98.2%   |   diam: 5 m  73.9%
+    sub3_CR_2p5C_10_29_26_Tagged_3.10-17.09s_tag_to_imu_format
+        turn rate true -24.4 / predicted -12.2 deg/s   |   action: right  91.9%   |   diam: 2.5 m  80.1%
+    sub1_CL_10_27_26_tagged_2.00-50.00s_tag_to_imu_format
+        turn rate true +15.8 / predicted +10.3 deg/s   |   action: left  82.3%   |   diam: (no label)
+    sub2_CL_7p5C_10_29_26_Tagged_2.50-44.37s_tag_to_imu_format
+        turn rate true +8.5 / predicted +6.5 deg/s   |   action: left  94.6%   |   diam: 7.5 m  92.9%
+    sub2_CR_5C_10_29_26_Tagged_2.10-30.64s_tag_to_imu_format
+        turn rate true -12.2 / predicted -12.4 deg/s   |   action: right 100.0%   |   diam: 5 m  95.4%
+    sub9_L_10_27_26_tagged_3.45-44.16s_tag_to_imu_format
+        turn rate true +1.1 / predicted -0.5 deg/s   |   action: straight  98.3%   |   diam: straight 100.0%
+    sub18_L_10_22_26_Tagged_6.04-57.05s_tag_to_imu_format
+        turn rate true -0.5 / predicted +0.1 deg/s   |   action: straight 100.0%   |   diam: straight 100.0%
+    sub25_L_10_22_26_Tagged_8.24-61.41s_tag_to_imu_format
+        turn rate true -0.1 / predicted +0.3 deg/s   |   action: straight 100.0%   |   diam: straight 100.0%
+    sub2_CL_2p5C_10_29_26_Tagged_0.70-14.61s_tag_to_imu_format
+        turn rate true +22.3 / predicted +18.9 deg/s   |   action: left 100.0%   |   diam: 2.5 m 100.0%
+    sub2_CR_10_27_26_tagged_2.50-67.00s_tag_to_imu_format
+        turn rate true -16.6 / predicted -19.0 deg/s   |   action: right 100.0%   |   diam: (no label)
+    sub4_L_10_22_26_Tagged_6.82-45.13s_tag_to_imu_format
+        turn rate true -0.5 / predicted -0.2 deg/s   |   action: straight 100.0%   |   diam: straight 100.0%
+    sub7_L_10_22_26_Tagged_7.45-51.74s_tag_to_imu_format
+        turn rate true +0.6 / predicted -0.0 deg/s   |   action: straight 100.0%   |   diam: straight 100.0%

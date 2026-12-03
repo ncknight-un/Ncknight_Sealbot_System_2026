@@ -1,0 +1,67 @@
+{
+ "status": "ok",
+ "started": "2026-12-03T03:27:51",
+ "seconds": 152.7,
+ "steps": [
+  {
+   "step": "cnn_stacked_mixed_s1",
+   "returncode": 0,
+   "seconds": 17.2
+  },
+  {
+   "step": "cnn_stacked_mixed_s2",
+   "returncode": 0,
+   "seconds": 17.1
+  },
+  {
+   "step": "cnn_stacked_mixed_s3",
+   "returncode": 0,
+   "seconds": 18.6
+  },
+  {
+   "step": "cnn_stacked_holdout_11_19_2026_s1",
+   "returncode": 0,
+   "seconds": 11.0
+  },
+  {
+   "step": "cnn_stacked_holdout_11_19_2026_s2",
+   "returncode": 0,
+   "seconds": 11.7
+  },
+  {
+   "step": "cnn_stacked_holdout_11_19_2026_s3",
+   "returncode": 0,
+   "seconds": 11.2
+  },
+  {
+   "step": "cnn_stacked_holdout_11_23_2026_s1",
+   "returncode": 0,
+   "seconds": 9.7
+  },
+  {
+   "step": "cnn_stacked_holdout_11_23_2026_s2",
+   "returncode": 0,
+   "seconds": 10.0
+  },
+  {
+   "step": "cnn_stacked_holdout_11_23_2026_s3",
+   "returncode": 0,
+   "seconds": 12.4
+  },
+  {
+   "step": "cnn_stacked_holdout_12_01_2026_s1",
+   "returncode": 0,
+   "seconds": 11.1
+  },
+  {
+   "step": "cnn_stacked_holdout_12_01_2026_s2",
+   "returncode": 0,
+   "seconds": 10.6
+  },
+  {
+   "step": "cnn_stacked_holdout_12_01_2026_s3",
+   "returncode": 0,
+   "seconds": 11.7
+  }
+ ]
+}
