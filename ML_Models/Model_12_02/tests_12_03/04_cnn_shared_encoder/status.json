@@ -1,0 +1,67 @@
+{
+ "status": "ok",
+ "started": "2026-12-03T03:30:24",
+ "seconds": 1615.9,
+ "steps": [
+  {
+   "step": "cnn_pair_mixed_s1",
+   "returncode": 0,
+   "seconds": 34.8
+  },
+  {
+   "step": "cnn_pair_mixed_s2",
+   "returncode": 0,
+   "seconds": 126.8
+  },
+  {
+   "step": "cnn_pair_mixed_s3",
+   "returncode": 0,
+   "seconds": 459.1
+  },
+  {
+   "step": "cnn_pair_holdout_11_19_2026_s1",
+   "returncode": 0,
+   "seconds": 97.1
+  },
+  {
+   "step": "cnn_pair_holdout_11_19_2026_s2",
+   "returncode": 0,
+   "seconds": 148.9
+  },
+  {
+   "step": "cnn_pair_holdout_11_19_2026_s3",
+   "returncode": 0,
+   "seconds": 167.5
+  },
+  {
+   "step": "cnn_pair_holdout_11_23_2026_s1",
+   "returncode": 0,
+   "seconds": 108.0
+  },
+  {
+   "step": "cnn_pair_holdout_11_23_2026_s2",
+   "returncode": 0,
+   "seconds": 119.6
+  },
+  {
+   "step": "cnn_pair_holdout_11_23_2026_s3",
+   "returncode": 0,
+   "seconds": 87.3
+  },
+  {
+   "step": "cnn_pair_holdout_12_01_2026_s1",
+   "returncode": 0,
+   "seconds": 86.8
+  },
+  {
+   "step": "cnn_pair_holdout_12_01_2026_s2",
+   "returncode": 0,
+   "seconds": 102.2
+  },
+  {
+   "step": "cnn_pair_holdout_12_01_2026_s3",
+   "returncode": 0,
+   "seconds": 77.8
+  }
+ ]
+}
