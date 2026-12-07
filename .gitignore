@@ -37,3 +37,12 @@ ENV/
 
 # Don't export any VSCODE files
 *.vscode/
+<<<<<<< HEAD
+=======
+ML_Models/Unused_Models/
+ML_Models/**/*.csv
+ML_Models/**/*.pt
+ML_Models/**/*.png
+
+ML_Models/
+>>>>>>> e05dde36 (Initial commit (models excluded, media in LFS))
