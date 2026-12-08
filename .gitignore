@@ -37,12 +37,26 @@ ENV/
 
 # Don't export any VSCODE files
 *.vscode/
-<<<<<<< HEAD
-=======
+
+# Keep ML source code and documentation; exclude datasets and generated outputs
 ML_Models/Unused_Models/
+ML_Models/**/data/
+ML_Models/**/data_*/
+ML_Models/**/data_flow/
+ML_Models/**/tags_to_imu_data/
+ML_Models/**/removed/
+ML_Models/**/models*/
+ML_Models/**/runs/
+ML_Models/**/tests_*/
+ML_Models/**/fft_in_*/
 ML_Models/**/*.csv
 ML_Models/**/*.pt
+ML_Models/**/*.pth
+ML_Models/**/*.ckpt
 ML_Models/**/*.png
-
-ML_Models/
->>>>>>> e05dde36 (Initial commit (models excluded, media in LFS))
+ML_Models/**/*.json
+ML_Models/**/*.txt
+ML_Models/**/*.npy
+ML_Models/**/*.npz
+ML_Models/**/*.pkl
+ML_Models/**/*.joblib
