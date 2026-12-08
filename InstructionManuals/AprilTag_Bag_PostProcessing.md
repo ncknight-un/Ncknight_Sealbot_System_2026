@@ -137,3 +137,8 @@ chown -R 1000:1000 /bags_out/<bag_name>_tagged
 ```
 
 Repeat Steps 3–7 for each bag. The detector can stay running between bags.
+
+
+### Pushing Files to the Sharepoint: 
+
+rclone copy ~/Sealbot2.0/bags_out/MM_DD/ "Sealbot Sharepoint:SayantaniBhattacharya_AllWork/Nolan_temp/TestData_MM_DD/Sub_Surface_Runs_Tagged/" -P
