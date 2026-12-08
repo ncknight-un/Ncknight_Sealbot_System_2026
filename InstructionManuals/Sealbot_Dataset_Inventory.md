@@ -4,6 +4,9 @@ This inventory summarizes collection conditions, file locations, and
 documented model use. Raw bag storage is on SharePoint unless a tracked
 workspace path is listed.
 
+**To Pull a Folder from the Sharepoint**
+rclone copy "Sealbot Sharepoint:SayantaniBhattacharya_AllWork/Nolan_temp/<Folder>" ~/PC_Location -P
+
 Filename field definitions are in the
 [data collection naming convention](./Sealbot_Data_Collection_Naming.md).
 
