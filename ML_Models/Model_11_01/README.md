@@ -21,6 +21,18 @@ recordings.
 - `evaluate.py` evaluates saved models. `plot_predictions.py` writes
   per-recording time-series plots for regression predictions and classification
   probabilities.
+- `side_by_side_video.py` turns a ROS 2 bag into an MP4:
+  - on the left, the camera frames with the detected AprilTags outlined;
+  - on the right, the per-frame action prediction, which shows the true class, CORRECT/WRONG for
+    each frame, the running accuracy, and a correctness strip for the whole trial.
+
+  The truth comes from `--truth`, the bag's training CSV (with its labelled window), or the bag
+  name (`CL`/`CR`/`L`). The bag is exported the same way as the training data (bagsync, FCU time,
+  tags against their zero frames). Run it in the bagsync venv:
+  `python side_by_side_video.py` renders every bag in `bags_out/side_by_side/`.
+- `combine_whisker_video.py` adds a separately recorded whisker video (e.g. RViz with the ROS time
+  showing) next to a side-by-side and lines the two up by ROS time. You give one or two
+  `--sync VIDEO_S ROS_S` points read off the recording, or list many pairs in a CSV with `--list`.
 - `data/` contains full recording CSVs in `tag_to_imu_format`; `removed/`
   keeps a recording separate from the active data set.
 - `models_imu/` and `models_turn/` contain model checkpoints or run outputs,

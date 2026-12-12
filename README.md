@@ -1,19 +1,28 @@
 # Ncknight_Sealbot_System_2026
 
-ROS 2 system and data tools for the Sealbot, running across a PC, Jetson, and BlueROV.
+ROS 2 system and data tools for Sealbot 2.0, a whisker-based flow sensor on a BlueROV, running across a station PC, a Jetson Orin Nano, and the BlueROV.
+
+Write-ups:
+- [Mechanical setup and BlueROV modification](https://ncknight-un.github.io/2026/09/01/Sealbot-BlueROV-Mod-Mechanical/)
+- [Flow detection and state estimation results](https://ncknight-un.github.io/2026/12/02/Sealbot-BlueROV-Mod/)
 
 ## Project structure
 
-- `ros_ws/src/` - ROS 2 Humble workspace. `onboard/` contains robot drivers and launch packages; `ground_station/` contains visualization tools.
-- `docker/ground_station/` - Docker setup for the ROS 2 ground station.
-- `parsers_rosbag/bagsync/` - Opens ROS 2 bags, synchronizes topics to camera frames, and exports CSV files.
-- `ML_Models/RNN_10_26/` - Tools to split exported CSVs into windows and train an RNN to estimate IMU data and depth.
-- `bags_out/` - Output location for tagged bag data.
-- `CalibrationPhotos/` - Camera calibration files and photos.
+- `ros_ws/src/` - ROS 2 Humble workspace. `onboard/` holds the robot drivers and launch packages; `ground_station/` holds visualization.
+- `docker/ground_station/` - Docker setup for the ground station.
+- `parsers_rosbag/bagsync_v13/` - Syncs ROS 2 bag topics to camera frames and exports CSVs.
+- `ML_Models/` - Experiments, each with its own README:
+  - `Model_11_01/` - IMU replication and turn prediction (Tests 1 and 2).
+  - `Model_11_11/` - Wall-distance experiment.
+  - `Model_12_02/` - Flow obstruction angle classification (Test 3).
+  - `Unused_Models/` - Earlier experiments.
+- `InstructionManuals/` - Setup, data collection, networking, and post-processing guides.
+- `CalibrationExample/` - Camera calibration example.
+- `bags_out/` - Output for tagged bag data.
 
-## Common commands
+## Quick start
 
-### Build the ROS workspace
+Build the ROS workspace:
 
 ```bash
 cd ros_ws
@@ -22,33 +31,17 @@ colcon build
 source install/setup.bash
 ```
 
-### Build and start the ground-station container
-
-From the repository root:
+Start the ground-station container (from the repo root):
 
 ```bash
 docker compose -f docker/ground_station/docker-compose.yml up --build
 ```
 
-### Export a bag to CSV
-
-See [the bagsync guide](parsers_rosbag/bagsync/README.md) for installation and viewer details. In short, install its requirements, then run:
+Export a bag to CSV (see the [bagsync README](parsers_rosbag/bagsync_v13/README.md)):
 
 ```bash
-cd parsers_rosbag/bagsync
+cd parsers_rosbag/bagsync_v13
 python3 bag_viewer.py /path/to/bag
 ```
 
-### Prepare and train the RNN
-
-Split an exported CSV into windows:
-
-```bash
-python3 ML_Models/RNN_10_26/make_windows.py /path/to/export.csv
-```
-
-Train using separate training, validation, and test folders:
-
-```bash
-python3 ML_Models/RNN_10_26/train_rnn.py --train_dir data/train --val_dir data/val --test_dir data/test
-```
+To train or evaluate a model, see the README in its `ML_Models/` folder.
